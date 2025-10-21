@@ -1,0 +1,96 @@
+﻿<Window x:Class="A3._1_ÓscarAlfaraz_Layout.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:A3._1_ÓscarAlfaraz_Layout"
+        mc:Ignorable="d"
+        Title="Formulario" Height="450" Width="800">
+
+
+    <Window.Resources>
+        <Style x:Key="Titulo" TargetType="TextBlock">
+            <Setter Property="Text" Value="Formulario de Persona"/>
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,0,0,20"/>
+        </Style>
+
+        <Style x:Key="Nombre" TargetType="TextBlock">
+            <Setter Property="Text" Value="Nombre"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Margin" Value="0,0,0,5"/>
+        </Style>
+
+        <Style x:Key="Direccion" TargetType="TextBlock" BasedOn="{StaticResource Nombre}" >
+            <Setter Property="Text" Value="Dirección"/>
+        </Style>
+
+        <Style x:Key="CorreoElectronico" TargetType="TextBlock" BasedOn="{StaticResource Nombre}" >
+            <Setter Property="Text" Value="Correo Electronico"/>
+        </Style>
+
+        <Style x:Key="StackPanelBase" TargetType="StackPanel">
+            <Setter Property="Orientation" Value="Vertical"/>
+            <Setter Property="Margin" Value="20"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+
+        <Style x:Key="StackPanel" TargetType="StackPanel" BasedOn="{StaticResource StackPanelBase}">
+            <Setter Property="Margin" Value="0,5"/>
+        </Style>
+
+        <Style x:Key="txt" TargetType="TextBox">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Padding" Value="5"/>
+            <Setter Property="Background">
+                <Setter.Value>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="red" Offset="0.0"/>
+                        <GradientStop Color="blue" Offset="1.0"/>
+                    </LinearGradientBrush>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="Boton" TargetType="StackPanel">
+            <Setter Property="Orientation" Value="Horizontal"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,20,0,0" />
+        </Style>
+
+        <Style x:Key="btnAceptar" TargetType="Button">
+            <Setter Property="Content" Value="Aceptar"/>
+            <Setter Property="Width" Value="100"/>
+            <Setter Property="Margin" Value="10,0"/>
+        </Style>
+
+        <Style x:Key="btnLimpiar" TargetType="Button" BasedOn="{StaticResource btnAceptar}" >
+            <Setter Property="Content" Value="Limpiar"/>
+        </Style>
+
+    </Window.Resources>
+
+
+    <StackPanel Style="{StaticResource StackPanelBase}">
+        <TextBlock Style="{StaticResource Titulo}" />
+        <StackPanel Style="{StaticResource StackPanel}">
+            <TextBlock Style="{StaticResource Nombre}"/>
+            <TextBox Name="txtNombre" Style="{StaticResource txt}"></TextBox>
+        </StackPanel>
+        <StackPanel Style="{StaticResource StackPanel}">
+            <TextBlock Style="{StaticResource Direccion}"/>
+            <TextBox Name="txtDireccion" Style="{StaticResource txt}"></TextBox>
+        </StackPanel>
+        <StackPanel Style="{StaticResource StackPanel}">
+            <TextBlock Style="{StaticResource CorreoElectronico}"/>
+            <TextBox Name="txtCorreo" Style="{StaticResource txt}"></TextBox>
+        </StackPanel>
+        <StackPanel Style="{StaticResource Boton}">
+            <Button Style="{StaticResource btnAceptar}"/>
+            <Button Style="{StaticResource btnLimpiar}"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

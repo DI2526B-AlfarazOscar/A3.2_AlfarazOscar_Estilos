@@ -1,0 +1,133 @@
+﻿<Window x:Class="A3._1._7_Formulario.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:A3._1._7_Formulario"
+        mc:Ignorable="d"
+        Title="Formulario" Height="557" Width="800">
+
+    <Window.Resources>
+        <Style x:Key="TituloEstilo" TargetType="TextBlock">
+            <Setter Property="Text" Value="Formulario de Óscar"/>
+            <Setter Property="FontSize" Value="40"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="DarkSlateBlue"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,0,0,20"/>
+        </Style>
+
+        <Style x:Key="BorderDatosEstilo" TargetType="Border">
+            <Setter Property="Background" Value="LightBlue"/>
+            <Setter Property="BorderBrush" Value="Black"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="Margin" Value="0,0,0,20"/>
+            <Setter Property="Height" Value="137"/>
+        </Style>
+
+        <Style x:Key="BorderOpcionesEstilo" TargetType="Border">
+            <Setter Property="Background" Value="Beige"/>
+            <Setter Property="BorderBrush" Value="SaddleBrown"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="Height" Value="153"/>
+        </Style>
+
+        <Style x:Key="EtiquetaEstilo" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="Width" Value="100"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,5,0,5"/>
+        </Style>
+
+        <Style x:Key="CajaTextoEstilo" TargetType="TextBox">
+            <Setter Property="Width" Value="360"/>
+            <Setter Property="Height" Value="29"/>
+        </Style>
+
+        <Style x:Key="GroupBoxEstilo" TargetType="GroupBox">
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Margin" Value="10"/>
+        </Style>
+
+        <Style x:Key="BotonEstilo" TargetType="Button">
+            <Setter Property="Width" Value="100"/>
+            <Setter Property="Margin" Value="10"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Background" Value="LightSteelBlue"/>
+        </Style>
+
+        <Style x:Key="ImagenEstilo" TargetType="Image">
+            <Setter Property="Stretch" Value="UniformToFill"/>
+            <Setter Property="ToolTip" Value="Foto del usuario"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Style="{StaticResource TituloEstilo}"/>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" Margin="10" VerticalAlignment="Top">
+                <Border Style="{StaticResource BorderDatosEstilo}">
+                    <StackPanel Margin="10">
+                        <StackPanel Orientation="Horizontal" Height="23">
+                            <TextBlock Text="Nombre:" Style="{StaticResource EtiquetaEstilo}"/>
+                            <TextBox Style="{StaticResource CajaTextoEstilo}" ToolTip="Introduce tu nombre completo"/>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Edad:" Style="{StaticResource EtiquetaEstilo}"/>
+                            <TextBox Style="{StaticResource CajaTextoEstilo}" ToolTip="Introduce tu edad"/>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Dirección:" Style="{StaticResource EtiquetaEstilo}"/>
+                            <TextBox Style="{StaticResource CajaTextoEstilo}" ToolTip="Introduce tu dirección completa"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource BorderOpcionesEstilo}">
+                    <StackPanel Orientation="Horizontal" Margin="10">
+                        <GroupBox Header="Aficiones" Style="{StaticResource GroupBoxEstilo}">
+                            <StackPanel Margin="10">
+                                <CheckBox Content="Hacer deporte" ToolTip="Selecciona si te gusta hacer deporte"/>
+                                <CheckBox Content="Viajar" ToolTip="Selecciona si te gusta viajar"/>
+                                <CheckBox Content="Ver series" ToolTip="Selecciona si te gusta ver series"/>
+                                <CheckBox Content="Leer cómics" ToolTip="Selecciona si te gusta leer cómics"/>
+                            </StackPanel>
+                        </GroupBox>
+
+                        <GroupBox Header="Estado civil" Style="{StaticResource GroupBoxEstilo}">
+                            <StackPanel Margin="10">
+                                <RadioButton Content="Soltero" GroupName="EstadoCivil" ToolTip="Selecciona si estás soltero"/>
+                                <RadioButton Content="Casado" GroupName="EstadoCivil" ToolTip="Selecciona si estás casado"/>
+                                <RadioButton Content="Divorciado" GroupName="EstadoCivil" ToolTip="Selecciona si estás divorciado"/>
+                                <RadioButton Content="Viudo" GroupName="EstadoCivil" ToolTip="Selecciona si estás viudo"/>
+                            </StackPanel>
+                        </GroupBox>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <Border Grid.Column="1" Margin="10" BorderBrush="DarkGray" BorderThickness="1">
+                <Image Source="/Assets/foto.jpg" Style="{StaticResource ImagenEstilo}"/>
+            </Border>
+        </Grid>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20,0,0">
+            <Button Content="Aceptar" Style="{StaticResource BotonEstilo}" ToolTip="Guardar la información"/>
+            <Button Content="Cancelar" Style="{StaticResource BotonEstilo}" ToolTip="Cancelar y cerrar el formulario"/>
+        </StackPanel>
+    </Grid>
+</Window>

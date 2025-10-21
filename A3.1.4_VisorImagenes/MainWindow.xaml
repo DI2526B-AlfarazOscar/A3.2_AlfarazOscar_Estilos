@@ -1,0 +1,95 @@
+﻿<Window x:Class="A3._1._4_VisorImagenes.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:A3._1._4_VisorImagenes"
+        mc:Ignorable="d"
+        Title="VisorImagenes" Height="450" Width="800">
+
+    <Window.Resources>
+        <Style x:Key="TituloEstilo" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Rubik"/>
+            <Setter Property="FontSize" Value="40"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="10"/>
+            <Setter Property="DockPanel.Dock" Value="Top"/>
+            <Setter Property="Text" Value="Visor de imágenes"/>
+        </Style>
+
+        <Style x:Key="PieEstilo" TargetType="DockPanel">
+            <Setter Property="Background" Value="LightBlue"/>
+            <Setter Property="Height" Value="60"/>
+            <Setter Property="DockPanel.Dock" Value="Bottom"/>
+        </Style>
+
+        <Style x:Key="TextoPieIzquierdo" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Rubik"/>
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="HorizontalAlignment" Value="Left"/>
+            <Setter Property="Margin" Value="20,0,0,0"/>
+            <Setter Property="Text" Value="Nº de imágenes: 10"/>
+        </Style>
+
+        <Style x:Key="TextoPieDerecho" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Rubik"/>
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="HorizontalAlignment" Value="Right"/>
+            <Setter Property="Margin" Value="0,0,20,0"/>
+            <Setter Property="Text" Value="Diseñado por Óscar Alfaraz"/>
+        </Style>
+
+        <Style x:Key="PanelBotonesEstilo" TargetType="StackPanel">
+            <Setter Property="Background" Value="LightGreen"/>
+            <Setter Property="Width" Value="150"/>
+            <Setter Property="VerticalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalAlignment" Value="Right"/>
+            <Setter Property="DockPanel.Dock" Value="Right"/>
+        </Style>
+
+        <Style x:Key="BotonEstilo" TargetType="Button">
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="Margin" Value="10"/>
+        </Style>
+
+        <Style x:Key="ImagenEstilo" TargetType="Image">
+            <Setter Property="Width" Value="150"/>
+            <Setter Property="Height" Value="200"/>
+            <Setter Property="Margin" Value="10"/>
+            <Setter Property="Source" Value="/Assets/episodioIV.jpg"/>
+        </Style>
+    </Window.Resources>
+
+    <DockPanel Background="White" Margin="0,0,10,0">
+        <TextBlock Style="{StaticResource TituloEstilo}"/>
+
+        <DockPanel Style="{StaticResource PieEstilo}">
+            <TextBlock Style="{StaticResource TextoPieIzquierdo}"/>
+            <TextBlock Style="{StaticResource TextoPieDerecho}"/>
+        </DockPanel>
+
+        <StackPanel Style="{StaticResource PanelBotonesEstilo}">
+            <Button Content="Añadir imagen" Style="{StaticResource BotonEstilo}"/>
+            <Button Content="Eliminar imagen" Style="{StaticResource BotonEstilo}"/>
+            <Button Content="Eliminar todas" Style="{StaticResource BotonEstilo}"/>
+            <Button Content="Rotar" Style="{StaticResource BotonEstilo}"/>
+            <Button Content="Recortar" Style="{StaticResource BotonEstilo}"/>
+        </StackPanel>
+
+        <WrapPanel Margin="20" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Image Style="{StaticResource ImagenEstilo}"/>
+            <Image Style="{StaticResource ImagenEstilo}"/>
+            <Image Style="{StaticResource ImagenEstilo}"/>
+            <Image Style="{StaticResource ImagenEstilo}"/>
+            <Image Style="{StaticResource ImagenEstilo}"/>
+            <Image Style="{StaticResource ImagenEstilo}"/>
+            <Image Style="{StaticResource ImagenEstilo}"/>
+            <Image Style="{StaticResource ImagenEstilo}"/>
+            <Image Style="{StaticResource ImagenEstilo}"/>
+            <Image Style="{StaticResource ImagenEstilo}"/>
+        </WrapPanel>
+    </DockPanel>
+</Window>

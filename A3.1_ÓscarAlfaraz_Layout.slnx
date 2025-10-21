@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="A3.1.2_EquiposNBA/A3.2.2_EquiposNBA_Estilos.csproj" />
+  <Project Path="A3.1.4_VisorImagenes/A3.2.3_VisorImagenes_Estilos.csproj" />
+  <Project Path="A3.1.5_Calculadora/A3.2.6_Calculadora_Dinamica.csproj" />
+  <Project Path="A3.1.7_Formulario/A3.2.5_Formulario_Estilos.csproj" Id="0cbefb48-0fa7-404a-bfaf-f38500f78a52" />
+  <Project Path="A3.1_ÓscarAlfaraz_Layout/A3.2.1_FormularioStackPanel_Estilos.csproj" />
+</Solution>
